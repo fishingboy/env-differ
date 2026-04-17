@@ -12,7 +12,17 @@ Python 3.9+，不需安裝額外套件。
 
 ## 安裝
 
+從 GitHub 安裝：
+
 ```bash
+pip install git+https://github.com/fishingboy/env-differ.git
+```
+
+或 clone 後本地安裝（開發模式）：
+
+```bash
+git clone git@github.com:fishingboy/env-differ.git
+cd env-differ
 pip install -e .
 ```
 
