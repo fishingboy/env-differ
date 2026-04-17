@@ -10,16 +10,31 @@
 
 Python 3.9+，不需安裝額外套件。
 
+## 安裝
+
+```bash
+pip install -e .
+```
+
+安裝後即可使用 `env-differ` 命令。
+
 ## 使用方式
 
 ```bash
-python3 env_differ.py <left.env> <right.env> [--same]
+env-differ <left.env> <right.env> [--same]
+```
+
+或直接執行腳本：
+
+```bash
+python env_differ.py <left.env> <right.env> [--same]
 ```
 
 ### 選項
 
 | 選項     | 說明                         |
 |----------|------------------------------|
+| `--help` | 顯示使用說明                 |
 | `--same` | 一併顯示兩邊相同的設定值     |
 
 ## 範例
@@ -43,7 +58,7 @@ ONLY_IN_RIGHT=true
 ```
 
 ```bash
-$ python3 env_differ.py left.env right.env
+$ env-differ left.env right.env
 Changed:
   APP_ENV: development -> production
   DB_PORT: 5432 -> 5433
@@ -56,7 +71,7 @@ Only in left file:
 加上 `--same` 顯示相同的設定：
 
 ```bash
-$ python3 env_differ.py left.env right.env --same
+$ env-differ left.env right.env --same
 Changed:
   APP_ENV: development -> production
   DB_PORT: 5432 -> 5433
@@ -71,7 +86,7 @@ Same:
 兩檔完全相同時：
 
 ```bash
-$ python3 env_differ.py left.env left.env
+$ env-differ left.env left.env
 ✓ No differences found.
 ```
 
